@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Czarno-biały trener matryc logicznych i testów IQ: pełna bateria Cattell CFIT (4 podtesty), Raven APM (6/8 opcji), Sprint Dzienny oraz Poziom 4 EXTREME." />
+  <meta property="og:title" content="IQ Matrix Lab v3.2 — Trener Matryc i Logiki Przestrzennej" />
+  <meta property="og:description" content="Czarno-biały symulator testów matrycowych: Cattell CFIT (4 podtesty), Raven APM (6/8 opcji), Sprint Dzienny i poziom EXTREME Q28–Q36. Działa na telefonie i komputerze." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <title>IQ Matrix Lab v3.2 — Cattell CFIT, Raven APM &amp; Extreme Q36</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">MATRIX LAB v3.2</span>
+      <div>
+        <div class="brand-title">Trener Logiki Wzorców</div>
+        <div class="brand-sub">100% Monochrome • Cattell CFIT • Raven APM • Poziom 4 EXTREME</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-home" class="btn hidden" type="button">Menu główne</button>
+      <button id="btn-theme" class="btn" type="button">Motyw: Ciemny</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="card">
+        <h1 style="margin:0 0 6px;">Trener Matryc i Logiki Przestrzennej (v3.2 Monochrome)</h1>
+        <p class="muted" style="margin:0;">
+          Tryb w 100% czarno-biały jak na prawdziwym arkuszu: pełna 4-częściowa bateria <strong>Cattell CFIT</strong>, matryce <strong>Raven APM</strong> (6/8 opcji), <strong>Poziom 4 EXTREME HARD (Q28–Q39)</strong> oraz celowane treningi <strong>Obroty + Łączenie / XOR</strong>.
+          Skróty: <span class="kbd">A–H</span> / <span class="kbd">1–8</span> wybór, <span class="kbd">H</span> podpowiedź, <span class="kbd">F</span> flaga, <span class="kbd">←</span>/<span class="kbd">→</span> nawigacja, <span class="kbd">Enter</span> dalej.
+        </p>
+
+        <div class="home-grid">
+          <!-- Practice Mode -->
+          <div class="card mode-card">
+            <div>
+              <h2>1. Tryb Nauki (Practice)</h2>
+              <p>Natychmiastowe wyjaśnienie po polsku, podpowiedź i stoper na zadanie. Ćwicz dowolną rodzinę matryc lub formaty CFIT.</p>
+              <div class="form-row">
+                <label for="practice-diff">Poziom trudności</label>
+                <select id="practice-diff">
+                  <option value="mix">Mix (Poziom 1–3)</option>
+                  <option value="1">Poziom 1 — Podstawy</option>
+                  <option value="2">Poziom 2 — Średni / Wielocechowy</option>
+                  <option value="3">Poziom 3 — Trudny (Mensa)</option>
+                  <option value="4">Poziom 4 — EXTREME HARD (Top 25% / Q28–Q36)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="practice-cat">Rodzaj zadań / Rodzina reguł</label>
+                <select id="practice-cat">
+                  <option value="all">Wszystkie 8 rodzin matryc 3×3</option>
+                </select>
+              </div>
+              <div class="form-row" id="practice-opts-row">
+                <label for="practice-opts">Liczba opcji dla matryc 3×3</label>
+                <select id="practice-opts">
+                  <option value="6">6 opcji (A–F) — format sesyjny / CFIT</option>
+                  <option value="8">8 opcji (A–H) — format Raven APM</option>
+                </select>
+              </div>
+            </div>
+            <button id="start-practice" class="btn btn-primary" type="button">Uruchom Tryb Nauki</button>
+          </div>
+
+          <!-- Sprint Mode -->
+          <div class="card mode-card">
+            <div>
+              <h2>2. Sprint Dzienny</h2>
+              <p>Krótka, ostra sesja pod presją zegara — wybierz profil trudności pod swój aktualny poziom.</p>
+              <div class="form-row">
+                <label for="sprint-tier">Profil Sprintu</label>
+                <select id="sprint-tier">
+                  <option value="mensa">Mensa Hard (12 zad. / 08:00 min — L2/L3 + 4× EXTREME)</option>
+                  <option value="speed_mix">Turbo CFIT Mix (16 zad. / 06:00 min — 4× Serie/Klas/Matryce/Topo)</option>
+                  <option value="standard">Klasyczny (12 zad. / 08:00 min — L1→L3)</option>
+                </select>
+              </div>
+              <div class="form-row" id="sprint-opts-row">
+                <label for="sprint-opts">Liczba opcji odpowiedzi</label>
+                <select id="sprint-opts">
+                  <option value="8">8 opcji (A–H) — pełny Raven</option>
+                  <option value="6">6 opcji (A–F)</option>
+                </select>
+              </div>
+              <div class="form-row" id="sprint-info" style="font-size:0.83rem; color:var(--text-muted); margin-top:8px;">
+                Zero łatwych rozgrzewkowych L1: 2× L2 + 6× L3 + 4× EXTREME (w tym Obroty+XOR).
+              </div>
+            </div>
+            <button id="start-sprint" class="btn btn-primary" type="button">Start Sprint (08:00)</button>
+          </div>
+
+          <!-- Exam Mode -->
+          <div class="card mode-card">
+            <div>
+              <h2>3. Symulacja Egzaminu</h2>
+              <p>Wybierz wierną baterię 4 podtestów Cattell CFIT (bez powrotu między częściami) albo pełny test matrycowy.</p>
+              <div class="form-row">
+                <label for="exam-preset">Preset symulacji</label>
+                <select id="exam-preset">
+                  <option value="cfit">Bateria MENSA / Cattell CFIT (4 podtesty, 50 zad. / 12:30 min)</option>
+                  <option value="rot_merge">Trening Celowany: Obroty + Łączenie / XOR (10 zad. / 12 min, 8 opcji)</option>
+                  <option value="extreme">Wyzwanie TOP 25% — EXTREME HARD (12 zad. Q28–Q36 / 15 min, 8 opcji)</option>
+                  <option value="raven">Raven APM Set II (36 matryc / 40 min, 8 opcji A–H + finał Extreme)</option>
+                  <option value="norway">Mensa Nordic Style (35 matryc / 25 min, 6 opcji A–F + finał Extreme)</option>
+                </select>
+              </div>
+              <div class="form-row" id="exam-preset-info" style="font-size:0.83rem; color:var(--text-muted); margin-top:8px;">
+                Część 1: Serie (13/3m) → Część 2: Klasyfikacja (14/4m) → Część 3: Matryce (13/3m) → Część 4: Topologia (10/2:30m).
+              </div>
+            </div>
+            <button id="start-exam" class="btn btn-primary" type="button">Start Symulacji</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0; font-size:1.1rem;">Historia sesji (localStorage)</h2>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <label style="font-size:0.86rem; cursor:pointer; display:flex; align-items:center; gap:6px;">
+              <input id="opt-auto-export" type="checkbox" /> Auto-pobieranie raportu <code>.md</code> po sesji
+            </label>
+            <button id="btn-clear-history" class="btn" type="button">Wyczyść historię</button>
+          </div>
+        </div>
+        <div id="history-container" class="muted" style="margin-top:10px;">Brak zapisanych sesji.</div>
+      </div>
+    </section>
+
+    <!-- SUBTEST TRANSITION / INTRO VIEW (CFIT) -->
+    <section id="view-subtest-intro" class="hidden">
+      <div class="card subtest-intro-card">
+        <span id="subtest-intro-badge" class="brand-badge">Podtest 1 z 4</span>
+        <h1 id="subtest-intro-title" style="margin:12px 0 6px; font-size:1.4rem;">Część 1: Serie / Ciągi</h1>
+        <div id="subtest-intro-meta" class="subtest-meta-row"></div>
+        <p id="subtest-intro-desc" style="font-size:0.96rem; margin:0 0 20px;"></p>
+        <div class="alert-banner" style="margin-bottom:18px;">
+          Zegar startuje natychmiast po kliknięciu przycisku poniżej. Brak punktów ujemnych — po zakończeniu czasu nie można wrócić do tej części.
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="btn-start-subtest" class="btn btn-primary" type="button">Rozpocznij tę część →</button>
+          <button id="btn-abort-battery" class="btn btn-danger" type="button">Przerwij całą baterię</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION VIEW -->
+    <section id="view-session" class="hidden">
+      <div id="last2min-banner" class="alert-banner hidden">
+        Końcówka czasu! Pamiętaj: na sesji MENSA brak punktów ujemnych — nie zostawiaj pustych pól!
+      </div>
+
+      <div class="session-header card">
+        <div class="session-meta">
+          <span id="meta-mode" class="pill">Tryb</span>
+          <span id="meta-progress" class="pill">Zadanie 1 / 12</span>
+          <span id="meta-diff" class="pill">Poziom 1</span>
+          <span id="meta-cat" class="pill hidden">Kategoria</span>
+        </div>
+        <div class="session-meta">
+          <span id="meta-item-timer" class="pill">Czas zadania: 0s</span>
+          <span id="meta-main-timer" class="pill">00:00</span>
+          <button id="btn-finish-session" class="btn btn-danger" type="button">Zakończ sesję</button>
+        </div>
+      </div>
+
+      <div id="workspace-grid" class="workspace-grid">
+        <div id="stimulus-card" class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="stimulus-title">Matryca 3×3</strong>
+            <span id="stimulus-subtitle" class="muted" style="font-size:0.82rem;">Uzupełnij pole „?”</span>
+          </div>
+          <div id="stimulus-container"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="options-title">Wybierz opcję</strong>
+            <button id="btn-flag" class="btn" type="button">Flaga (F)</button>
+          </div>
+          <div id="options-grid" class="options-grid"></div>
+
+          <div id="hint-box" class="hint-box hidden"></div>
+          <div id="feedback-box" class="feedback-box hidden"></div>
+
+          <div class="controls-bar">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btn-prev" class="btn" type="button">← Poprzednie</button>
+              <button id="btn-hint" class="btn" type="button">Podpowiedź (H)</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btn-next" class="btn btn-primary" type="button">Następne →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="nav-card" class="card hidden" style="margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Nawigator arkusza</strong>
+          <span class="muted" style="font-size:0.82rem;">Niebieski = zaznaczone • Pomarańczowy = flaga</span>
+        </div>
+        <div id="nav-strip" class="nav-strip"></div>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="view-summary" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h1 style="margin:0; font-size:1.3rem;">Raport z sesji</h1>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-export-md" class="btn btn-primary" type="button">Kopiuj / Pobierz Markdown</button>
+            <button id="btn-export-json" class="btn" type="button">Pobierz JSON</button>
+            <button id="btn-summary-home" class="btn" type="button">Nowa sesja</button>
+          </div>
+        </div>
+        <div id="export-status" class="muted" style="font-size:0.85rem; margin-top:6px;"></div>
+
+        <div id="kpi-grid" class="kpi-grid"></div>
+
+        <h2 style="font-size:1.05rem; margin:18px 0 10px;">Skuteczność i tempo wg kategorii / podtestu</h2>
+        <div id="category-breakdown"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0; font-size:1.05rem;">Przegląd zadań i wyjaśnień</h2>
+          <label style="font-size:0.86rem; cursor:pointer;">
+            <input id="filter-errors-only" type="checkbox" /> Pokaż tylko błędy i pominięte
+          </label>
+        </div>
+        <div id="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="cfit_engine.js"></script>
+  <script src="extreme_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
