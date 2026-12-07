@@ -1017,6 +1017,28 @@
     syncHomeVisibility();
     renderHistory();
     showView('home');
+
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var reqPractice = params.get('practice');
+      if (reqPractice) {
+        var catSelect = el('practice-cat');
+        var found = false;
+        for (var i = 0; i < catSelect.options.length; i++) {
+          if (catSelect.options[i].value === reqPractice) {
+            found = true;
+            break;
+          }
+        }
+        if (found) {
+          catSelect.value = reqPractice;
+          el('practice-diff').value = isExtremeCategory(reqPractice) ? '4' : '3';
+          el('practice-opts').value = '8';
+          syncHomeVisibility();
+          startSession('practice');
+        }
+      }
+    } catch (e) {}
   }
 
   init();

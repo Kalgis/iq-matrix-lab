@@ -21,6 +21,12 @@ var appJs = readUtf8('app.js');
 html = html.replace(/^\s*<link rel="manifest"[^>]*>\r?\n?/m, '');
 html = html.replace(/^\s*<link rel="icon"[^>]*>\r?\n?/m, '');
 
+// Rewrite local Atlas link to hosted GitHub Pages Atlas in standalone single-file build
+html = html.replace(
+  'href="atlas.html"',
+  'href="https://kalgis.github.io/iq-matrix-lab/atlas.html" target="_blank" rel="noopener"'
+);
+
 // Inline stylesheet safely with function replacer
 html = html.replace('<link rel="stylesheet" href="styles.css" />', function () {
   return '<style>\n' + css + '\n  </style>';

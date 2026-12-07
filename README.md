@@ -3,6 +3,7 @@
 Interaktywny, w 100% czarno-biały symulator i trener testów matrycowych oraz logiki przestrzennej, przygotowany z myślą o płynnej pracy zarówno na telefonie (przeglądarka / PWA), jak i na komputerze.
 
 **Wersja online (GitHub Pages):** https://kalgis.github.io/iq-matrix-lab/
+**Animowany Atlas Wzorców (21 reguł krok po kroku):** https://kalgis.github.io/iq-matrix-lab/atlas.html
 
 ## Tryby treningowe
 
