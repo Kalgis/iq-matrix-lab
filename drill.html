@@ -4,52 +4,120 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Warsztat Naprawczy: trudne zadania matrycowe (obrót + łączenie, lustro + XOR, podwójne szprychy, 3 stany) rozłożone na kroki pośrednie, z animowanymi lekcjami i 3-dniowym planem." />
-  <meta property="og:title" content="IQ Matrix Lab — Warsztat Naprawczy" />
-  <meta property="og:description" content="Animowane lekcje i ćwiczenia z krokami pośrednimi dla najtrudniejszych reguł matryc (EXTREME)." />
+  <meta name="description" content="Warsztat Naprawczy 3×3: pełne matryce w stylu Raven/Mensa (8 opcji, progresywne podpowiedzi na żądanie, analiza różnic i animacja 'Co się stało?')." />
+  <meta property="og:title" content="IQ Matrix Lab — Warsztat Naprawczy 3×3" />
+  <meta property="og:description" content="Wnioskowanie z W1 i W2 w pełnych matrycach 3×3 dla najtrudniejszych reguł (obroty+XOR, lustro+XOR, podwójne szprychy, 3 stany)." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="stylesheet" href="styles.css" />
-  <title>Warsztat Naprawczy — IQ Matrix Lab</title>
+  <title>Warsztat Naprawczy 3×3 — IQ Matrix Lab</title>
   <style>
     .dr-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
     .dr-br { flex-basis: 100%; height: 0; }
-    .dr-fig { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .dr-fig small { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
-    .dr-sep { font-size: 1rem; font-weight: 800; color: var(--accent); padding: 0 2px; max-width: 120px; text-align: center; }
-    .dr-stage { background: #ffffff; border: 2px solid var(--tile-border); border-radius: 10px; padding: 8px; min-height: 140px; display: flex; align-items: center; justify-content: center; color: #0f172a; }
-    .dr-stage .dr-fig small { color: #475569; }
-    .dr-lpills { display: flex; gap: 4px; margin-top: 8px; }
-    .dr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 12px; }
+    .dr-fig { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .dr-fig small { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-align: center; }
+    .dr-sep { font-size: 0.96rem; font-weight: 800; color: var(--accent-strong); padding: 0 2px; max-width: 140px; text-align: center; }
+
+    .dr-settings-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; padding: 12px 14px; }
+    .dr-set-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .dr-set-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-right: 2px; }
+    .dr-set-group .btn { padding: 5px 10px; font-size: 0.8rem; }
+
+    .dr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; margin-top: 12px; }
+    .dr-mix-card { grid-column: 1 / -1; border: 1px solid var(--accent); }
     .dr-day ul, .dr-ul { margin: 6px 0 10px; padding-left: 18px; font-size: 0.86rem; }
-    .dr-mod-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .dr-mod-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
     .dr-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
     .dr-runhead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .dr-prompt { background: #ffffff; border: 2px solid var(--tile-border); border-radius: 12px; padding: 12px; color: #0f172a; }
-    .dr-prompt .dr-fig small { color: #475569; }
-    .dr-hintbar { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-    .dr-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+
+    .dr-stage { background: #ffffff; border: 2px solid var(--tile-border); border-radius: 10px; padding: 8px; min-height: 130px; display: flex; align-items: center; justify-content: center; color: #0f172a; }
+    .dr-stage .dr-fig small { color: #475569; }
+    .dr-stage .dr-sep { color: #0369a1; }
+    .dr-lpills { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+
+    .atlas-caption { background: var(--bg-soft); border-left: 3px solid var(--accent); border-radius: 6px; padding: 8px 10px; font-size: 0.86rem; min-height: 42px; display: flex; align-items: center; }
+    .atlas-step-btn { border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-muted); border-radius: 6px; padding: 3px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .atlas-step-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .atlas-meta-list { font-size: 0.83rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; }
+    .atlas-meta-list strong { color: var(--text); }
+
+    /* Plansza Matrycy 3x3 */
+    .dr-matrix-board { background: #ffffff; border: 2px solid var(--tile-border); border-radius: 12px; padding: 12px 14px; color: #0f172a; display: flex; justify-content: center; overflow-x: auto; }
+    .dr-matrix-grid { display: grid; grid-template-columns: 30px repeat(3, minmax(0, 88px)); gap: 8px; align-items: center; justify-items: center; }
+    .dr-mhdr { font-size: 0.75rem; font-weight: 800; color: #475569; text-align: center; }
+    .dr-mr { justify-self: end; padding-right: 4px; }
+    .dr-mcell { display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+    .dr-mcell svg { max-width: 100%; height: auto; display: block; }
+    .dr-mcell-q { box-shadow: 0 0 0 2px #0284c7; border-radius: 8px; }
+
+    .dr-step-box { background: #ffffff; border: 2px dashed var(--accent); border-radius: 10px; padding: 10px; margin-top: 10px; color: #0f172a; }
+    .dr-step-box .dr-fig small, .dr-step-box .muted { color: #475569; }
+    .dr-step-box .dr-sep { color: #0369a1; }
+
+    /* Progresywne podpowiedzi */
+    .dr-hint-dock { margin-top: 10px; }
+    .dr-hint-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .dr-hint-btns .btn { padding: 6px 10px; font-size: 0.82rem; }
+    .dr-hint-box { margin-top: 8px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 4px solid #0284c7; border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #0f172a; }
+    .dr-hint-box .dr-fig small { color: #475569; }
+    .dr-hint-box .dr-sep { color: #0369a1; }
+
+    .dr-meta-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; min-height: 22px; }
+    .dr-linkbtn { background: none; border: none; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: 0.84rem; font-weight: 700; padding: 0 4px; }
+
+    /* Opcje odpowiedzi (8 / 6 / 4 / tekst) */
+    .dr-opts { display: grid; gap: 10px; margin-top: 8px; }
+    .dr-opts-8 { grid-template-columns: repeat(4, 1fr); }
+    .dr-opts-6 { grid-template-columns: repeat(3, 1fr); }
+    .dr-opts-4 { grid-template-columns: repeat(4, 1fr); }
     .dr-opts-text { grid-template-columns: 1fr; }
-    .dr-opt { position: relative; background: #ffffff; border: 2px solid var(--tile-border); border-radius: 10px; padding: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; color: #0f172a; font-size: 0.9rem; }
-    .dr-opt b { position: absolute; top: 4px; left: 6px; font-size: 0.72rem; color: #64748b; }
-    .dr-opts-text .dr-opt { justify-content: flex-start; padding: 12px 12px 12px 26px; text-align: left; }
+
+    .dr-opt { position: relative; background: #ffffff; border: 2px solid var(--tile-border); border-radius: 10px; padding: 10px 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; color: #0f172a; font-size: 0.9rem; transition: opacity 0.15s ease, border-color 0.15s ease; }
+    .dr-opt b { position: absolute; top: 4px; left: 7px; font-size: 0.74rem; color: #475569; }
+    .dr-elim-btn { position: absolute; top: 3px; right: 5px; font-size: 0.74rem; font-weight: 800; color: #64748b; padding: 1px 5px; border-radius: 4px; line-height: 1.2; }
+    .dr-elim-btn:hover { background: #fee2e2; color: #dc2626; }
+    .dr-opt.dr-eliminated { opacity: 0.25; border-style: dashed; }
+    .dr-opt.dr-eliminated .dr-elim-btn { color: #dc2626; background: #fee2e2; }
+    .dr-opts-text .dr-opt { justify-content: flex-start; padding: 12px 12px 12px 28px; text-align: left; font-weight: 600; }
     .dr-opt:hover:not(:disabled) { border-color: var(--accent); }
-    .dr-opt:disabled { opacity: 0.55; cursor: not-allowed; }
+    .dr-opt:disabled { opacity: 0.52; cursor: not-allowed; }
     .dr-opt.dr-ok { border-color: #16a34a; background: #dcfce7; opacity: 1; box-shadow: 0 0 0 3px #16a34a55; }
     .dr-opt.dr-bad { border-color: #dc2626; background: #fee2e2; opacity: 1; }
+
     .dr-fb { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; }
     .dr-fb-ok { background: #16a34a22; border: 1px solid #16a34a; }
     .dr-fb-bad { background: #dc262622; border: 1px solid #dc2626; }
-    .dr-solution { margin-top: 10px; padding: 10px; border: 1px dashed var(--border); border-radius: 10px; background: #ffffff; color: #0f172a; }
-    .dr-solution .atlas-caption { color: #0f172a; background: #f1f5f9; }
-    .dr-solution .muted { color: #475569; }
-    .dr-hintbar .dr-row { background: #ffffff; border: 2px solid var(--tile-border); border-radius: 10px; padding: 8px; color: #0f172a; }
-    .dr-hintbar .dr-fig small { color: #475569; }
+
+    /* Panel wyjaśnień "Co się stało?" — wysoki kontrast w obu motywach */
+    .dr-explain-card { margin-top: 12px; background: #f8fafc; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .dr-verdict { padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; }
+    .dr-verdict-ok { background: #dcfce7; border: 1px solid #16a34a; color: #14532d; }
+    .dr-verdict-bad { background: #fee2e2; border: 1px solid #dc2626; color: #7f1d1d; }
+
+    .dr-diff-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; color: #0f172a; }
+    .dr-diff-title { font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; color: #0f172a; }
+    .dr-diff-box .dr-fig small { color: #334155; }
+    .dr-diff-box .dr-sep { color: #475569; }
+    .dr-diff-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 0.78rem; color: #334155; margin-top: 6px; }
+
+    .dr-deduct-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; color: #0f172a; }
+    .dr-deduct-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .dr-deduct-box li { margin-bottom: 3px; }
+    .dr-quickfilter { margin-top: 8px; padding: 7px 10px; background: #eff6ff; border-left: 3px solid #0284c7; border-radius: 6px; font-size: 0.84rem; color: #0c4a6e; }
+
+    .dr-replay-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; color: #0f172a; }
+    .dr-replay-box .atlas-caption { background: #f1f5f9; color: #0f172a; border-left-color: #0284c7; }
+    .dr-replay-box .atlas-step-btn { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+    .dr-replay-box .atlas-step-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
     .dr-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 8px 0; }
     .dr-table th, .dr-table td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
-    @media (max-width: 480px) {
+
+    @media (max-width: 600px) {
       .dr-grid { grid-template-columns: 1fr; }
-      .dr-opts { gap: 6px; }
+      .dr-opts-8, .dr-opts-4 { grid-template-columns: repeat(2, 1fr); }
+      .dr-opts-6 { grid-template-columns: repeat(2, 1fr); }
+      .dr-matrix-grid { grid-template-columns: 24px repeat(3, minmax(0, 74px)); gap: 5px; }
     }
   </style>
 </head>
@@ -64,10 +132,10 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">WARSZTAT NAPRAWCZY</span>
+      <span class="brand-badge">WARSZTAT 3×3</span>
       <div>
-        <div class="brand-title">Trudne zadania rozłożone na kroki</div>
-        <div class="brand-sub">Obrót + łączenie • Lustro + XOR • Podwójne szprychy • 3 stany • plan 3-dniowy</div>
+        <div class="brand-title">Dedukcja z matrycy 3×3 + analiza błędów</div>
+        <div class="brand-sub">W1 i W2 bez spoilerów • 8 opcji • podpowiedzi na żądanie • porównanie różnic</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -80,17 +148,21 @@
   <main class="container">
     <div id="dr-home">
       <section class="card">
-        <h1 style="margin:0 0 6px; font-size:1.3rem;">Dlaczego ten warsztat?</h1>
+        <h1 style="margin:0 0 6px; font-size:1.3rem;">Matryce 3×3 do wywnioskowania (bez gotowej reguły)</h1>
         <p class="muted" style="margin:0; font-size:0.92rem;">
-          Zadania z <strong>obrotem lub lustrem + łączeniem</strong> wymagają dwóch operacji w pamięci roboczej — i tu ludzie najczęściej strzelają. Warsztat rozbija je na <strong>krok 1 (przekształć)</strong> i <strong>krok 2 (połącz)</strong>, pokazuje pomarańczowy <em>atom</em> do śledzenia i każdą opcję opisuje typową pułapką. Po sesji dostajesz raport: czy gubisz się w transformacji, czy w łączeniu.
+          W każdym zadaniu widzisz pełną <strong>czarno-białą matrycę 3×3</strong>: najpierw sam odkrywasz z <strong>W1 i W2</strong>, czy i co się kręci, odbija albo łączy — a dopiero potem liczysz W3. Gdy utkniesz, w każdej chwili masz <strong>3 poziomy podpowiedzi</strong> (wskaż 1 atom → odkryj regułę → pokaż stan pośredni W3). Po odpowiedzi dostajesz porównanie <em>Twój wybór vs Poprawna</em> oraz animację, co dokładnie zaszło.
         </p>
       </section>
+
+      <section id="dr-settings" class="card dr-settings-bar"></section>
+
+      <section id="dr-history" class="card" style="margin-top:12px;" hidden></section>
 
       <h2 style="margin:18px 0 0;">Plan na 3 dni</h2>
       <section id="dr-plan" class="dr-grid"></section>
 
-      <h2 style="margin:22px 0 0;">Lekcje i trening dowolnego modułu</h2>
-      <p class="muted" style="margin:4px 0 0; font-size:0.88rem;">Każda karta to zapętlona animacja 4 kroków (kliknij „Krok N”, by zatrzymać). „Inny przykład” generuje nowy.</p>
+      <h2 style="margin:22px 0 0;">Moduły tematyczne i Mieszanka EXTREME</h2>
+      <p class="muted" style="margin:4px 0 0; font-size:0.88rem;">Każdy moduł ma animowaną lekcję z W1→W3. Możesz ćwiczyć od razu jako <strong>Matryca 3×3</strong> albo z <strong>Rozbijaniem na kroki</strong>.</p>
       <section id="dr-modules" class="dr-grid"></section>
     </div>
 
