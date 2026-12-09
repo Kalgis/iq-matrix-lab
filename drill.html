@@ -113,6 +113,9 @@
     .dr-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 8px 0; }
     .dr-table th, .dr-table td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
 
+    body.theme-light .btn-primary { color: #ffffff; }
+    body.theme-light .btn-primary:hover:not(:disabled) { background: var(--accent-strong); color: #ffffff; }
+
     @media (max-width: 600px) {
       .dr-grid { grid-template-columns: 1fr; }
       .dr-opts-8, .dr-opts-4 { grid-template-columns: repeat(2, 1fr); }
