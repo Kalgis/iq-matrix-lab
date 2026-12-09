@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Warsztat Naprawczy: trudne zadania matrycowe (obrót + łączenie, lustro + XOR, podwójne szprychy, 3 stany) rozłożone na kroki pośrednie, z animowanymi lekcjami i 3-dniowym planem." />
+  <meta property="og:title" content="IQ Matrix Lab — Warsztat Naprawczy" />
+  <meta property="og:description" content="Animowane lekcje i ćwiczenia z krokami pośrednimi dla najtrudniejszych reguł matryc (EXTREME)." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Warsztat Naprawczy — IQ Matrix Lab</title>
+  <style>
+    .dr-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .dr-br { flex-basis: 100%; height: 0; }
+    .dr-fig { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .dr-fig small { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+    .dr-sep { font-size: 1rem; font-weight: 800; color: var(--accent); padding: 0 2px; max-width: 120px; text-align: center; }
+    .dr-stage { background: #ffffff; border: 2px solid var(--tile-border); border-radius: 10px; padding: 8px; min-height: 140px; display: flex; align-items: center; justify-content: center; color: #0f172a; }
+    .dr-stage .dr-fig small { color: #475569; }
+    .dr-lpills { display: flex; gap: 4px; margin-top: 8px; }
+    .dr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 12px; }
+    .dr-day ul, .dr-ul { margin: 6px 0 10px; padding-left: 18px; font-size: 0.86rem; }
+    .dr-mod-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .dr-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .dr-runhead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .dr-prompt { background: #ffffff; border: 2px solid var(--tile-border); border-radius: 12px; padding: 12px; color: #0f172a; }
+    .dr-prompt .dr-fig small { color: #475569; }
+    .dr-hintbar { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    .dr-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .dr-opts-text { grid-template-columns: 1fr; }
+    .dr-opt { position: relative; background: #ffffff; border: 2px solid var(--tile-border); border-radius: 10px; padding: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; color: #0f172a; font-size: 0.9rem; }
+    .dr-opt b { position: absolute; top: 4px; left: 6px; font-size: 0.72rem; color: #64748b; }
+    .dr-opts-text .dr-opt { justify-content: flex-start; padding: 12px 12px 12px 26px; text-align: left; }
+    .dr-opt:hover:not(:disabled) { border-color: var(--accent); }
+    .dr-opt:disabled { opacity: 0.55; cursor: not-allowed; }
+    .dr-opt.dr-ok { border-color: #16a34a; background: #dcfce7; opacity: 1; box-shadow: 0 0 0 3px #16a34a55; }
+    .dr-opt.dr-bad { border-color: #dc2626; background: #fee2e2; opacity: 1; }
+    .dr-fb { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; }
+    .dr-fb-ok { background: #16a34a22; border: 1px solid #16a34a; }
+    .dr-fb-bad { background: #dc262622; border: 1px solid #dc2626; }
+    .dr-solution { margin-top: 10px; padding: 10px; border: 1px dashed var(--border); border-radius: 10px; background: #ffffff; color: #0f172a; }
+    .dr-solution .atlas-caption { color: var(--text); }
+    .dr-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 8px 0; }
+    .dr-table th, .dr-table td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    @media (max-width: 480px) {
+      .dr-grid { grid-template-columns: 1fr; }
+      .dr-opts { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="dHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#0f172a" stroke-width="1.8"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">WARSZTAT NAPRAWCZY</span>
+      <div>
+        <div class="brand-title">Trudne zadania rozłożone na kroki</div>
+        <div class="brand-sub">Obrót + łączenie • Lustro + XOR • Podwójne szprychy • 3 stany • plan 3-dniowy</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn">← Trainer</a>
+      <a href="atlas.html" class="btn">🎬 Atlas</a>
+      <button id="btn-theme" class="btn" type="button">Motyw: Ciemny</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="dr-home">
+      <section class="card">
+        <h1 style="margin:0 0 6px; font-size:1.3rem;">Dlaczego ten warsztat?</h1>
+        <p class="muted" style="margin:0; font-size:0.92rem;">
+          Zadania z <strong>obrotem lub lustrem + łączeniem</strong> wymagają dwóch operacji w pamięci roboczej — i tu ludzie najczęściej strzelają. Warsztat rozbija je na <strong>krok 1 (przekształć)</strong> i <strong>krok 2 (połącz)</strong>, pokazuje pomarańczowy <em>atom</em> do śledzenia i każdą opcję opisuje typową pułapką. Po sesji dostajesz raport: czy gubisz się w transformacji, czy w łączeniu.
+        </p>
+      </section>
+
+      <h2 style="margin:18px 0 0;">Plan na 3 dni</h2>
+      <section id="dr-plan" class="dr-grid"></section>
+
+      <h2 style="margin:22px 0 0;">Lekcje i trening dowolnego modułu</h2>
+      <p class="muted" style="margin:4px 0 0; font-size:0.88rem;">Każda karta to zapętlona animacja 4 kroków (kliknij „Krok N”, by zatrzymać). „Inny przykład” generuje nowy.</p>
+      <section id="dr-modules" class="dr-grid"></section>
+    </div>
+
+    <div id="dr-run" hidden></div>
+    <div id="dr-summary" hidden></div>
+  </main>
+
+  <script src="drill.js"></script>
+</body>
+</html>

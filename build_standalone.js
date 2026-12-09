@@ -27,6 +27,11 @@ html = html.replace(
   'href="https://kalgis.github.io/iq-matrix-lab/atlas.html" target="_blank" rel="noopener"'
 );
 
+html = html.replace(
+  'href="drill.html"',
+  'href="https://kalgis.github.io/iq-matrix-lab/drill.html" target="_blank" rel="noopener"'
+);
+
 // Inline stylesheet safely with function replacer
 html = html.replace('<link rel="stylesheet" href="styles.css" />', function () {
   return '<style>\n' + css + '\n  </style>';
